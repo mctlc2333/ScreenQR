@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.screenqr.virtualcamera" android:versionCode="5" android:versionName="0.5.0">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+ <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/><application android:label="屏幕二维码相机" android:theme="@style/AppTheme" android:icon="@drawable/ic_app" android:allowBackup="false" android:supportsRtl="true">
+  <meta-data android:name="xposedmodule" android:value="true"/>
+  <meta-data android:name="xposeddescription" android:value="为指定扫码应用提供冻结截图或本地图片"/>
+  <meta-data android:name="xposedminversion" android:value="82"/>
+  <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+  <receiver android:name=".DiagnosticReceiver" android:exported="true"/>
+  <provider android:name=".SourceProvider" android:authorities="io.screenqr.virtualcamera.source" android:exported="false" android:grantUriPermissions="true"/>
+ </application>
+</manifest>
+
