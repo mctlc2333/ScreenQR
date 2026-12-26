@@ -27,7 +27,7 @@ jobs:
   run: |
     Invoke-WebRequest -Uri "https://github.com/MALTF/XposedBridgeAPI/releases/download/v82/api-82.jar" -OutFile "api-82.jar"
 
-      # 运行项目自带的构建脚本，路径和参数按实际情况修改
+      # 0运行项目自带的构建脚本，路径和参数按实际情况修改
       - name: Run build script
         run: |
           .\build.ps1 -Sdk "$env:ANDROID_HOME" -JavaHome "$env:JAVA_HOME" -XposedJar "api-82.jar"
