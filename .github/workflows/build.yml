@@ -3,11 +3,11 @@ name: Build ScreenQR APK
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:   # 允许你手动触发构建
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on: windows-latest   # 因为项目使用 PowerShell 脚本，选 Windows 环境
+    runs-on: windows-latest
 
     steps:
       - name: Checkout code
@@ -22,19 +22,16 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      # 需要下载 Xposed API 82 JAR
       - name: Download Xposed API
-  run: |
-    Invoke-WebRequest -Uri "https://github.com/MALTF/XposedBridgeAPI/releases/download/v82/api-82.jar" -OutFile "api-82.jar"
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/MALTF/XposedBridgeAPI/releases/download/v82/api-82.jar" -OutFile "api-82.jar"
 
-      # 0运行项目自带的构建脚本，路径和参数按实际情况修改
       - name: Run build script
         run: |
           .\build.ps1 -Sdk "$env:ANDROID_HOME" -JavaHome "$env:JAVA_HOME" -XposedJar "api-82.jar"
 
-      # 将编译出的 APK 作为构建产物上传，方便你下载
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ScreenQR-apk
-          path: build/   # 或 APK 实际输出的目录
+          path: build/
