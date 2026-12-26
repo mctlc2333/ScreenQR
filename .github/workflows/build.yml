@@ -24,8 +24,8 @@ jobs:
 
       # 需要下载 Xposed API 82 JAR
       - name: Download Xposed API
-        run: |
-          Invoke-WebRequest -Uri "https://api.xposed.info/repo/api-82.jar" -OutFile "api-82.jar"
+  run: |
+    Invoke-WebRequest -Uri "https://repo1.maven.org/maven2/de/robv/android/xposed/api/82/api-82.jar" -OutFile "api-82.jar"
 
       # 运行项目自带的构建脚本，路径和参数按实际情况修改
       - name: Run build script
